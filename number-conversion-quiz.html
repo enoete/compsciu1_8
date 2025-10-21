@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number System Conversion Quiz</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .score-board {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .score-board h2 {
+            font-size: 1.8em;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .score {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #764ba2;
+        }
+
+        .question-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s;
+        }
+
+        .question-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .question-header {
+            font-size: 1.3em;
+            color: #333;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .question-text {
+            font-size: 1.5em;
+            color: #667eea;
+            margin-bottom: 15px;
+            padding: 15px;
+            background: linear-gradient(135deg, #e0e7ff 0%, #f0e7ff 100%);
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .input-group {
+            margin: 20px 0;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+            font-size: 1.1em;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px;
+            border: 3px solid #ddd;
+            border-radius: 10px;
+            font-size: 1.2em;
+            transition: all 0.3s;
+            font-family: 'Courier New', monospace;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            margin-right: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-hint {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            color: #333;
+        }
+
+        .btn-hint:hover {
+            box-shadow: 0 5px 15px rgba(253, 203, 110, 0.4);
+        }
+
+        .feedback {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: 600;
+            display: none;
+        }
+
+        .feedback.correct {
+            background: linear-gradient(135deg, #55efc4 0%, #81ecec 100%);
+            color: #00b894;
+            border-left: 5px solid #00b894;
+            display: block;
+        }
+
+        .feedback.incorrect {
+            background: linear-gradient(135deg, #ff7675 0%, #fd79a8 100%);
+            color: #d63031;
+            border-left: 5px solid #d63031;
+            display: block;
+        }
+
+        .hint-box {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            border-left: 5px solid #f39c12;
+            display: none;
+        }
+
+        .hint-box.show {
+            display: block;
+        }
+
+        .hint-box h4 {
+            color: #d35400;
+            margin-bottom: 8px;
+        }
+
+        .hint-box p {
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .completion-message {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 30px;
+            display: none;
+            border: 3px solid #6c5ce7;
+        }
+
+        .completion-message h2 {
+            color: #6c5ce7;
+            font-size: 2em;
+            margin-bottom: 15px;
+        }
+
+        .completion-message p {
+            font-size: 1.3em;
+            color: #333;
+        }
+
+        .emoji {
+            font-size: 3em;
+            margin: 20px 0;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .shake {
+            animation: shake 0.3s;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .bounce {
+            animation: bounce 0.5s;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔢 Number System Conversion Quiz</h1>
+            <p>Test your skills converting between Decimal, Binary, Octal, and Hexadecimal!</p>
+            <p style="margin-top: 10px; font-size: 0.95em;">Enter your answers and click "Check Answer" to see if you're correct.</p>
+        </div>
+
+        <div class="score-board">
+            <h2>Your Score</h2>
+            <div class="score" id="score">0 / 10</div>
+        </div>
+
+        <!-- Question 1 -->
+        <div class="question-card" id="q1">
+            <div class="question-header">Question 1: Decimal to Binary</div>
+            <div class="question-text">42</div>
+            <div class="input-group">
+                <label>Convert to Binary:</label>
+                <input type="text" id="answer1" placeholder="Enter binary number (e.g., 101010)">
+            </div>
+            <button class="btn" onclick="checkAnswer(1, '101010', 'Decimal to Binary')">Check Answer</button>
+            <button class="btn btn-hint" onclick="showHint(1)">Show Hint</button>
+            <div class="hint-box" id="hint1">
+                <h4>💡 Hint</h4>
+                <p>Divide 42 by 2 repeatedly and track the remainders from bottom to top: 42÷2=21 R0, 21÷2=10 R1, 10÷2=5 R0, 5÷2=2 R1, 2÷2=1 R0, 1÷2=0 R1</p>
+            </div>
+            <div class="feedback" id="feedback1"></div>
+        </div>
+
+        <!-- Question 2 -->
+        <div class="question-card" id="q2">
+            <div class="question-header">Question 2: Binary to Decimal</div>
+            <div class="question-text">11010110</div>
+            <div class="input-group">
+                <label>Convert to Decimal:</label>
+                <input type="text" id="answer2" placeholder="Enter decimal number">
+            </div>
+            <button class="btn" onclick="checkAnswer(2, '214', 'Binary to Decimal')">Check Answer</button>
+            <button class="btn btn-hint" onclick="showHint(2)">Show Hint</button>
+            <div class="hint-box" id="hint2">
+                <h4>💡 Hint</h4>
+                <p>Add up the powers of 2 where there's a 1: 128 + 64 + 16 + 4 + 2 = ?</p>
+            </div>
+            <div class="feedback" id="feedback2"></div>
+        </div>
+
+        <!-- Question 3 -->
+        <div class="question-card" id="q3">
+            <div class="question-header">Question 3: Decimal to Hexadecimal</div>
+            <div class="question-text">255</div>
+            <div class="input-group">
+                <label>Convert to Hexadecimal:</label>
+                <input type="text" id="answer3" placeholder="Enter hex number (e.g., FF)">
+            </div>
+            <button class="btn" onclick="checkAnswer(3, 'FF', 'Decimal to Hex')">Check Answer</button>
+            <button class="btn btn-hint" onclick="showHint(3)">Show Hint</button>
+            <div class="hint-box" id="hint3">
+                <h4>💡 Hint</h4>
+                <p>Divide 255 by 16: 255÷16 = 15 remainder 15. In hex, 15 = F. So the answer is two F's!</p>
+            </div>
+            <div class="feedback" id="feedback3"></div>
+        </div>
+
+        <!-- Question 4 -->
+        <div class="question-card" id="q4">
+            <div class="question-header">Question 4: Hexadecimal to Decimal</div>
+            <div class="question-text">3A</div>
+            <div class="input-group">
+                <label>Convert to Decimal:</label>
+                <input type="text" id="answer4" placeholder="Enter decimal number">
+            </div>
+            <button class="btn" onclick="checkAnswer(4, '58', 'Hex to Decimal')">Check Answer</button>
+            <button class="btn btn-hint" onclick="showHint(4)">Show Hint</button>
+            <div class="hint-box" id="hint4">
+                <h4>💡 Hint</h4>
+                <p>Remember: A=10 in hex. Calculate: (3 × 16) + (10 × 1) = ?</p>
+            </div>
+            <div class="feedback" id="feedback4"></div>
+        </div>
+
+        <!-- Question 5 -->
+        <div class="question-card" id="q5">
+            <div class="question-header">Question 5: Decimal to Octal</div>
+            <div class="question-text">100</div>
+            <div class="input-group">
+                <label>Convert to Octal:</label>
+                <input type="text" id="answer5" placeholder="Enter octal number">
+            </div>
+            <button class="btn" onclick="checkAnswer(5, '144', 'Decimal to Octal')">Check Answer</button>
+            <button class="btn btn-hint" onclick="showHint(5)">Show Hint</button>
+            <div class="hint-box" id="hint5">
+                <h4>💡 Hint</h4>
+                <p>Divide by 8 repeatedly: 100÷8=12 R4, 12÷8=1 R4, 1÷8=0 R1. Read remainders from bottom to top!</p>
+            </div>
+            <div class="feedback" id="feedback5"></div>
+        </div>
+
+        <!-- Question 6 -->
+        <div class="question-card" id="q6">
+            <div class="question-header">Question 6: Octal to Decimal</div>
+            <div class="question-text">377</div>
+            <div class="input-group">
+                <label>Convert to Decimal:</label>
+                <input type="text" id="answer6" placeholder="Enter decimal number">
+            </div>
+            <button class="btn" onclick="checkAnswer(6, '255', 'Octal to Decimal')">Check Answer</button>
+            <button class="btn btn-hint" onclick="showHint(6)">Show Hint</button>
+            <div class="hint-box" id="hint6">
+                <h4>💡 Hint</h4>
+                <p>Multiply each digit by its position value: (3×64) + (7×8) + (7×1) = ?</p>
+            </div>
+            <div class="feedback" id="feedback6"></div>
+        </div>
+
+        <!-- Question 7 -->
+        <div class="question-card" id="q7">
+            <div class="question-header">Question 7: Binary to Hexadecimal</div>
+            <div class="question-text">11111111</div>
+            <div class="input-group">
+                <label>Convert to Hexadecimal:</label>
+                <input type="text" id="answer7" placeholder="Enter hex number">
+            </div>
+            <button class="btn" onclick="checkAnswer(7, 'FF', 'Binary to Hex')">Check Answer</button>
+            <button class="btn btn-hint" onclick="showHint(7)">Show Hint</button>
+            <div class="hint-box" id="hint7">
+                <h4>💡 Hint</h4>
+                <p>Group into 4 bits: 1111 1111. Each group of 1111 = 15 = F in hex!</p>
+            </div>
+            <div class="feedback" id="feedback7"></div>
+        </div>
+
+        <!-- Question 8 -->
+        <div class="question-card" id="q8">
+            <div class="question-header">Question 8: Hexadecimal to Binary</div>
+            <div class="question-text">2F</div>
+            <div class="input-group">
+                <label>Convert to Binary:</label>
+                <input type="text" id="answer8" placeholder="Enter binary number">
+            </div>
+            <button class="btn" onclick="checkAnswer(8, '101111', 'Hex to Binary')">Check Answer</button>
+            <button class="btn btn-hint" onclick="showHint(8)">Show Hint</button>
+            <div class="hint-box" id="hint8">
+                <h4>💡 Hint</h4>
+                <p>Convert each hex digit separately: 2 = 0010, F = 1111. Combine them and remove leading zeros!</p>
+            </div>
+            <div class="feedback" id="feedback8"></div>
+        </div>
+
+        <!-- Question 9 -->
+        <div class="question-card" id="q9">
+            <div class="question-header">Question 9: Octal to Binary</div>
+            <div class="question-text">52</div>
+            <div class="input-group">
+                <label>Convert to Binary:</label>
+                <input type="text" id="answer9" placeholder="Enter binary number">
+            </div>
+            <button class="btn" onclick="checkAnswer(9, '101010', 'Octal to Binary')">Check Answer</button>
+            <button class="btn btn-hint" onclick="showHint(9)">Show Hint</button>
+            <div class="hint-box" id="hint9">
+                <h4>💡 Hint</h4>
+                <p>Convert each octal digit to 3 binary digits: 5 = 101, 2 = 010. Combine them!</p>
+            </div>
+            <div class="feedback" id="feedback9"></div>
+        </div>
+
+        <!-- Question 10 -->
+        <div class="question-card" id="q10">
+            <div class="question-header">Question 10: Binary to Octal</div>
+            <div class="question-text">1101110</div>
+            <div class="input-group">
+                <label>Convert to Octal:</label>
+                <input type="text" id="answer10" placeholder="Enter octal number">
+            </div>
+            <button class="btn" onclick="checkAnswer(10, '156', 'Binary to Octal')">Check Answer</button>
+            <button class="btn btn-hint" onclick="showHint(10)">Show Hint</button>
+            <div class="hint-box" id="hint10">
+                <h4>💡 Hint</h4>
+                <p>Group into 3 bits from right: 001 101 110. Convert each group: 001=1, 101=5, 110=6</p>
+            </div>
+            <div class="feedback" id="feedback10"></div>
+        </div>
+
+        <div class="completion-message" id="completionMessage">
+            <div class="emoji">🎉</div>
+            <h2>Congratulations!</h2>
+            <p id="finalMessage"></p>
+        </div>
+    </div>
+
+    <script>
+        let score = 0;
+        let answered = new Set();
+
+        function checkAnswer(questionNum, correctAnswer, conversionType) {
+            const input = document.getElementById('answer' + questionNum);
+            const feedback = document.getElementById('feedback' + questionNum);
+            const userAnswer = input.value.trim().toUpperCase();
+            const correctAnswerUpper = correctAnswer.toUpperCase();
+
+            if (userAnswer === '') {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = '⚠️ Please enter an answer!';
+                return;
+            }
+
+            if (userAnswer === correctAnswerUpper) {
+                feedback.className = 'feedback correct';
+                feedback.textContent = '✅ Correct! Great job!';
+                input.disabled = true;
+                input.style.borderColor = '#00b894';
+                
+                if (!answered.has(questionNum)) {
+                    score++;
+                    answered.add(questionNum);
+                    updateScore();
+                    document.getElementById('q' + questionNum).classList.add('bounce');
+                }
+
+                if (score === 10) {
+                    showCompletionMessage();
+                }
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = `❌ Not quite right. The correct answer is ${correctAnswer}. Try another question!`;
+                document.getElementById('q' + questionNum).classList.add('shake');
+                setTimeout(() => {
+                    document.getElementById('q' + questionNum).classList.remove('shake');
+                }, 300);
+            }
+        }
+
+        function showHint(questionNum) {
+            const hint = document.getElementById('hint' + questionNum);
+            hint.classList.toggle('show');
+        }
+
+        function updateScore() {
+            document.getElementById('score').textContent = score + ' / 10';
+        }
+
+        function showCompletionMessage() {
+            const completion = document.getElementById('completionMessage');
+            const finalMessage = document.getElementById('finalMessage');
+            
+            if (score === 10) {
+                finalMessage.textContent = 'Perfect Score! You\'re a number system conversion master! 🌟';
+            }
+            
+            completion.style.display = 'block';
+            completion.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // Add Enter key support for all inputs
+        document.addEventListener('DOMContentLoaded', function() {
+            for (let i = 1; i <= 10; i++) {
+                const input = document.getElementById('answer' + i);
+                input.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        const button = this.parentElement.nextElementSibling;
+                        button.click();
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
